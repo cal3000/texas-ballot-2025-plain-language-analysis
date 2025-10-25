@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Texas Ballot Measures: Dynamic Persona Analysis</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom styles for a cleaner font and mobile responsiveness */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7f7f9;
+        }
+        th, td {
+            padding: 12px 16px;
+            vertical-align: top;
+            text-align: left;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        /* Update to force internal scrolling and sticky behavior */
+        .table-container {
+            overflow-x: auto;
+            max-height: 70vh; /* Limits the height to 70% of the viewport to force scroll */
+            overflow-y: auto; /* Enables vertical scrolling within this container */
+            border-radius: 0.75rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+        
+        /* Ensures the table itself looks good inside the scrolling container */
+        table {
+            border-collapse: collapse;
+        }
+
+        /* CRITICAL UPDATE: Applying sticky position to the thead. */
+        thead {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+        
+        .header-bg {
+            background-color: #1e3a8a; /* Dark Blue */
+            color: white;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        .vote-yes {
+            background-color: #d1fae5; /* Light Green */
+            color: #065f46; /* Dark Green Text */
+            font-weight: 700;
+			border-bottom: 1px solid #a5a7ac;
+        }
+        .vote-no {
+            background-color: #fee2e2; /* Light Red */
+            color: #991b1b; /* Dark Red Text */
+            font-weight: 700;
+			border-bottom: 1px solid #a5a7ac;
+        }
+        .vote-neutral {
+            background-color: #fef3c7; /* Light Yellow */
+            color: #b45309; /* Dark Yellow Text */
+            font-weight: 700;
+			border-bottom: 1px solid #a5a7ac;
+        }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+
+    <div class="max-w-7xl mx-auto">
+        <h1 class="text-3xl font-bold text-gray-800 mb-6 border-b-2 border-indigo-600 pb-2">
+            Texas Ballot Measures - Dynamic Persona Analysis
+        </h1>
+        <p class="text-gray-600 mb-4">
+            Activate the toggles below to see how different core values influence the voting recommendation for each measure. The recommendation is based on a majority scoring of the active values.
+        </p>
+
+        <!-- Dynamic Toggles for Persona Factors -->
+        <div id="persona-toggles" class="flex flex-wrap gap-2 mb-6 p-4 bg-white rounded-lg shadow-md border border-gray-200">
+            <span class="text-sm font-semibold text-gray-700 mr-2 self-center">Prioritize:</span>
+            <!-- Toggles will be dynamically populated/managed by JS -->
+        </div>
+
+        <div class="table-container bg-white">
+            <table class="min-w-full divide-y divide-gray-200" id="ballot-table">
+                <thead class="header-bg">
+                    <tr>
+                        <th scope="col" class="w-1/12 py-3 px-6 text-center text-sm" style="border-bottom: 0;" nowrap>Prop</th>
+                        <!-- NOTE: colspan changed from 3 to 4 to accommodate the new column -->
+                        <th scope="col" colspan="4" class="w-7/12 py-3 px-6 text-sm text-center">Measure Analysis & Identified Biases</th>
+                        <th scope="col" rowspan="2" class="w-4/12 py-3 px-6 text-sm">Dynamic Recommendation (Based on Active Toggles)</th>
+                    </tr>
+                    <tr>
+						<th scope="col" class="w-1/12 py-3 px-6 text-center text-sm" nowrap>(link)</th>
+                        <!-- NEW COLUMN ADDED HERE -->
+                        <th scope="col" class="py-2 px-6 text-xs text-indigo-200">Main Beneficiary</th>
+                        <!-- END NEW COLUMN -->
+                        <th scope="col" class="py-2 px-6 text-xs text-indigo-200">Summary of Measure</th>
+                        <th scope="col" class="py-2 px-6 text-xs text-indigo-200">Inherent Political Bias of the Measure</th>
+                        <th scope="col" class="py-2 px-6 text-xs text-indigo-200">Political Bias Present in the Analysis</th>
+                    </tr>
+                </thead>
+                <tbody class="bg-white divide-y divide-gray-200 text-sm text-gray-700">
+                    
+                    <!-- Prop 1 (data-prop-id="1") -->
+                    <tr data-prop-id="1">
+                        <td class="font-bold text-center text-lg" nowrap>1<br/>(<a href="https://www.texastribune.org/2025/09/22/texas-statewide-propositions-november-ballot-election/#2261f891-0086-448c-a517-fb9e708d8dd7">SJR 59</a>)</td>
+                        <td class="font-semibold text-gray-900">Technical Education Board</td>
+                        <td>Creates the PTEIF and Available Workforce Education Fund ($850M) for technical colleges, controlled by an appointed board.</td>
+                        <td>**Prioritizes Technical Education; Reduces Legislative Oversight:** Centralizes control of public money under political appointees.</td>
+                        <td>**Emphasis on Accountability:** Highlights the removal of legislative oversight, lack of transparency, and risk of misuse by political interests.</td>
+                        <td class="recommendation-cell"></td> <!-- Dynamic Content -->
+                    </tr>
+
+                    <!-- Prop 2 (data-prop-id="2") -->
+                    <tr data-prop-id="2">
+                        <td class="font-bold text-center text-lg">2<br/>(<a href="https://www.texastribune.org/2025/09/22/texas-statewide-propositions-november-ballot-election/#662b9b34-c1f1-4097-8126-9fefb0777208">SJR 18</a>)</td>
+                        <td class="font-semibold text-gray-900">Wealthy Investors Only</td>
+                        <td>Permanently bans Texas from creating a tax on capital gains (profits from selling investments).</td>
+                        <td>**Wealth Protection/Anti-Tax:** Permanently shields wealthy individuals and investors from future taxation on investment income.</td>
+                        <td>**Emphasis on Inequality/Regressive Tax Structure:** Focuses on deepening inequality, protecting "unearned income for the wealthy," and removing a future budget tool.</td>
+                        <td class="recommendation-cell"></td> <!-- Dynamic Content -->
+                    </tr>
+
+                    <!-- Prop 3 (data-prop-id="3") -->
+                    <tr data-prop-id="3">
+                        <td class="font-bold text-center text-lg">3<br/>(<a href="https://www.texastribune.org/2025/09/22/texas-statewide-propositions-november-ballot-election/#6b5ac26c-c192-4794-a6ef-f138f06b2a06">SJR 5</a>)</td>
+                        <td class="font-semibold text-gray-900">Judicial Pretrial Power</td>
+                        <td>Allows judges to deny bail to people **accused** (not convicted) of certain violent or sexual felonies.</td>
+                        <td>**"Tough on Crime" / Public Safety:** Expands judicial authority to hold accused individuals without bail before trial.</td>
+                        <td>**Emphasis on Due Process/Social Justice:** Highlights undermining "innocent until proven guilty," worsening racial/economic disparities, and increasing mass incarceration.</td>
+                        <td class="recommendation-cell"></td> <!-- Dynamic Content -->
+                    </tr>
+
+                    <!-- Prop 4 (data-prop-id="4") -->
+                    <tr data-prop-id="4">
+                        <td class="font-bold text-center text-lg">4<br/>(<a href="https://www.texastribune.org/2025/09/22/texas-statewide-propositions-november-ballot-election/#68b9c792-86e9-4595-a87d-ac4c9ba5616c">HJR 7</a>)</td>
+                        <td class="font-semibold text-gray-900">Corporate Water Users</td>
+                        <td>Creates the Texas Water Fund, allocating $1B annually from sales taxes through 2047 for water projects, managed by appointed boards.</td>
+                        <td>**Infrastructure/Business Focus:** Dedicates long-term funding for water projects, managed outside direct legislative control.</td>
+                        <td>**Emphasis on Transparency/Environmental Concerns:** Notes the lack of oversight, risk of money flowing to corporate/industrial projects over community needs.</td>
+                        <td class="recommendation-cell"></td> <!-- Dynamic Content -->
+                    </tr>
+
+                    <!-- Prop 5 (data-prop-id="5") -->
+                    <tr data-prop-id="5">
+                        <td class="font-bold text-center text-lg">5<br/>(<a href="https://www.texastribune.org/2025/09/22/texas-statewide-propositions-november-ballot-election/#ba9a0b2f-1284-4931-832b-7d9ed9873cf0">HJR 99</a>)</td>
+                        <td class="font-semibold text-gray-900">Retail Feed Businesses</td>
+                        <td>Exempts animal feed held for retail sale from local property taxes.</td>
+                        <td>**Agricultural/Retail Business Relief:** Expands existing agricultural tax exemptions for businesses that sell animal feed.</td>
+                        <td>**Emphasis on Local Funding Impact:** Focuses on reducing funding for local schools, hospitals, and infrastructure in rural counties.</td>
+                        <td class="recommendation-cell"></td> <!-- Dynamic Content -->
+                    </tr>
+
+                    <!-- Prop 6 (data-prop-id="6") -->
+                    <tr data-prop-id="6">
+                        <td class="font-bold text-center text-lg">6<br/>(<a href="https://www.texastribune.org/2025/09/22/texas-statewide-propositions-november-ballot-election/#c83ba314-11b3-45dc-9fc7-79155a37081b">HJR 4</a>)</td>
+                        <td class="font-semibold text-gray-900">Financial Market Traders</td>
+                        <td>Prohibits the state from ever creating a tax on securities transactions (stocks and bonds).</td>
+                        <td>**Wealth Protection/Anti-Tax:** Ensures the wealthy and corporations who profit from financial trades will never be taxed on those profits.</td>
+                        <td>**Emphasis on Progressive Reform/Corporate Privilege:** States it protects the ultra-wealthy, restricts ability to generate "fair revenue," and entrenches corporate privilege in the Constitution.</td>
+                        <td class="recommendation-cell"></td> <!-- Dynamic Content -->
+                    </tr>
+
+                    <!-- Prop 7 (data-prop-id="7") -->
+                    <tr data-prop-id="7">
+                        <td class="font-bold text-center text-lg">7<br/>(<a href="https://www.texastribune.org/2025/09/22/texas-statewide-propositions-november-ballot-election/#be86214e-51e2-4b33-a981-3333649060c3">HJR 133</a>)</td>
+                        <td class="font-semibold text-gray-900">Veterans' Surviving Spouses</td>
+                        <td>Allows the Legislature to create a property tax exemption for surviving spouses of veterans who died from service-connected injuries or illnesses.</td>
+                        <td>**Military Family Support (Symbolic):** Codifies a measure the Legislature already has power to enact, providing financial support and acknowledgement.</td>
+                        <td>**Emphasis on Fiscal Responsibility/Constitutional Clutter:** Points out that the measure is *symbolic* (Legislature already has the power) and limits future reform.</td>
+                        <td class="recommendation-cell"></td> <!-- Dynamic Content -->
+                    </tr>
+
+                    <!-- Prop 8 (data-prop-id="8") -->
+                    <tr data-prop-id="8">
+                        <td class="font-bold text-center text-lg">8<br/>(<a href="https://www.texastribune.org/2025/09/22/texas-statewide-propositions-november-ballot-election/#e96b9668-ed70-4b28-bc08-7235de1b9f8d">HJR 2</a>)</td>
+                        <td class="font-semibold text-gray-900">Large Wealthy Estates</td>
+                        <td>Prohibits the state from ever imposing a tax on estates, inheritances, or large gifts.</td>
+                        <td>**Wealth Protection/Anti-Tax:** Permanently bans taxes that would affect wealthy families and high-value estates.</td>
+                        <td>**Emphasis on Inequality/Public Funding:** Highlights protecting inherited wealth, entrenching inequality, and removing a potential revenue source for essential services.</td>
+                        <td class="recommendation-cell"></td> <!-- Dynamic Content -->
+                    </tr>
+
+                    <!-- Prop 9 (data-prop-id="9") -->
+                    <tr data-prop-id="9">
+                        <td class="font-bold text-center text-lg">9<br/>(<a href="https://www.texastribune.org/2025/09/22/texas-statewide-propositions-november-ballot-election/#8dceeecc-59f0-4463-9ed9-d7dd7a219648">HJR 1</a>)</td>
+                        <td class="font-semibold text-gray-900">Small Business Owners</td>
+                        <td>Authorizes the Legislature to exempt up to $125,000 of a business's tangible personal property (inventory, equipment) from local ad valorem taxes.</td>
+                        <td>**Small Business Relief:** Significantly reduces taxes and simplifies paperwork for small and mid-sized businesses.</td>
+                        <td>**Emphasis on Local Funding/Uniformity:** Warns that it could reduce local government revenue for essential services and shift the tax burden toward homeowners.</td>
+                        <td class="recommendation-cell"></td> <!-- Dynamic Content -->
+                    </tr>
+
+                    <!-- Prop 10 (data-prop-id="10") -->
+                    <tr data-prop-id="10">
+                        <td class="font-bold text-center text-lg">10<br/>(<a href="https://www.texastribune.org/2025/09/22/texas-statewide-propositions-november-ballot-election/#60b6acf0-b0a9-40b0-bc0a-3a6a54bb8d97">SJR 84</a>)</td>
+                        <td class="font-semibold text-gray-900">Fire Loss Victims</td>
+                        <td>Allows the Legislature to create a temporary property-tax exemption for a home completely destroyed by fire.</td>
+                        <td>**Disaster Relief:** Provides financial relief to families recovering from catastrophic fire loss.</td>
+                        <td>**Emphasis on Administrative Oversight/Clarity:** Notes the temporary loss of local budget revenue and the potential for confusion over the "completely destroyed" language.</td>
+                        <td class="recommendation-cell"></td> <!-- Dynamic Content -->
+                    </tr>
+
+                    <!-- Prop 11 (data-prop-id="11") -->
+                    <tr data-prop-id="11">
+                        <td class="font-bold text-center text-lg">11<br/>(<a href="https://www.texastribune.org/2025/09/22/texas-statewide-propositions-november-ballot-election/#9e236dcb-afe2-4c20-ba81-98ad10cdaa5c">SJR 85</a>)</td>
+                        <td class="font-semibold text-gray-900">Seniors and Disabled</td>
+                        <td>Increases the school-district homestead exemption for Texans 65 or older or disabled from $10k to $60k, with state reimbursement to schools.</td>
+                        <td>**Senior/Disabled Tax Relief:** Helps those on fixed incomes manage rising property taxes while protecting school budgets via state funding.</td>
+                        <td>**Emphasis on State Reliability/Complexity:** Points out the reliance on the state's ongoing commitment to *fully* reimburse schools.</td>
+                        <td class="recommendation-cell"></td> <!-- Dynamic Content -->
+                    </tr>
+
+                    <!-- Prop 12 (data-prop-id="12") -->
+                    <tr data-prop-id="12">
+                        <td class="font-bold text-center text-lg">12<br/>(<a href="https://www.texastribune.org/2025/09/22/texas-statewide-propositions-november-ballot-election/#46c3b9a0-6b22-4a00-b605-7284b12574e9">HJR 12</a>)</td>
+                        <td class="font-semibold text-gray-900">Select Public Universities</td>
+                        <td>Creates the Texas University Fund (TUF) with $3.3B from the state surplus to enhance research funding for several public universities not in the UT/A&M systems.</td>
+                        <td>**Higher Education Investment/Centralized Funding:** Dedicates massive funding to a select group of public universities to boost research.</td>
+                        <td>**Emphasis on Equity/Fiscal Responsibility:** Focuses on the large upfront cost, the potential for unequal distribution among institutions, and the complex nature of the fund's management.</td>
+                        <td class="recommendation-cell"></td> <!-- Dynamic Content -->
+                    </tr>
+
+                    <!-- Prop 13 (data-prop-id="13") -->
+                    <tr data-prop-id="13">
+                        <td class="font-bold text-center text-lg">13<br/>(<a href="https://www.texastribune.org/2025/09/22/texas-statewide-propositions-november-ballot-election/#5789bc45-e6f7-4592-965a-0d8b9d37532d">SJR 2</a>)</td>
+                        <td class="font-semibold text-gray-900">All Texas Homeowners</td>
+                        <td>Increases the school-district homestead exemption for all homeowners from $100k to $140k, with state reimbursement to schools.</td>
+                        <td>**Broad Homeowner Tax Relief:** Lowers taxable home values for property owners across Texas.</td>
+                        <td>**Emphasis on State Reliability/Equity:** Notes the dependency on state funding reliability and that the benefit may not reach renters.</td>
+                        <td class="recommendation-cell"></td> <!-- Dynamic Content -->
+                    </tr>
+
+                    <!-- Prop 14 (data-prop-id="14") -->
+                    <tr data-prop-id="14">
+                        <td class="font-bold text-center text-lg">14<br/>(<a href="https://www.texastribune.org/2025/09/22/texas-statewide-propositions-november-ballot-election/#dce1ae0f-a3b7-449e-8707-04f55edc2748">SJR 3</a>)</td>
+                        <td class="font-semibold text-gray-900">Dementia Research Institute</td>
+                        <td>Creates the Dementia Prevention and Research Institute of Texas (DPRIT) and transfers $3B from general revenue for long-term research.</td>
+                        <td>**Public Health/Medical Innovation:** Establishes a long-term, state-funded research institution dedicated to health outcomes.</td>
+                        <td >**Emphasis on Fiscal Cost/Efficiency:** Notes the large upfront cost and the need for strong oversight to prevent misallocation or redundancy.</td>
+                        <td class="recommendation-cell"></td> <!-- Dynamic Content -->
+                    </tr>
+
+					<!-- Prop 15 (data-prop-id="15") -->
+                    <tr data-prop-id="15">
+                        <td class="font-bold text-center text-lg">15<br/>(<a href="https://www.texastribune.org/2025/09/22/texas-statewide-propositions-november-ballot-election/#60bc7e35-4f4a-407d-94d6-6f2685ba404e">SJR 34</a>)</td>
+                        <td class="font-semibold text-gray-900">Activist Parent Groups</td>
+                        <td>Adds to the Constitution that **parents are the primary decision-makers** for raising and educating their children. (Largely symbolic)</td>
+                        <td>**Parental Rights/Autonomy (Symbolic):** Codifies existing parental rights, reinforcing control over education and upbringing.</td>
+                        <td>**Emphasis on Undermining Standards/Constitutional Clutter:** Warns it could be used to undermine educational/public-health requirements and reduce protections for children.</td>
+                        <td class="recommendation-cell"></td> <!-- Dynamic Content -->
+                    </tr>
+
+                    <!-- Prop 16 (data-prop-id="16") -->
+                    <tr data-prop-id="16">
+                        <td class="font-bold text-center text-lg">16<br/>(<a href="https://www.texastribune.org/2025/09/22/texas-statewide-propositions-november-ballot-election/#376e5e56-5e12-46bd-a61e-01a366c2f1d3">SJR 37</a>)</td>
+                        <td class="font-semibold text-gray-900">Election Nationalist Activists</td>
+                        <td>Adds explicit language to the Constitution that a voter must be a **United States citizen**, though it's already state law. (Redundant)</td>
+                        <td>**"Election Integrity" / Nationalism (Symbolic):** Symbolically restates an existing law, politically reframing the issue of voter eligibility.</td>
+                        <td>**Emphasis on Redundancy/Anti-Immigrant Sentiment:** Focuses on the language being redundant, feeding anti-immigrant sentiment, and fostering distrust in elections.</td>
+                        <td class="recommendation-cell"></td> <!-- Dynamic Content -->
+                    </tr>
+
+                    <!-- Prop 17 (data-prop-id="17") -->
+                    <tr data-prop-id="17">
+                        <td class="font-bold text-center text-lg">17<br/>(<a href="https://www.texastribune.org/2025/09/22/texas-statewide-propositions-november-ballot-election/#fe69d561-1f8c-465a-8208-536263e8b69f">HJR 34</a>)</td>
+                        <td class="font-semibold text-gray-900">Border Property Owners</td>
+                        <td>Allows the Legislature to exempt from property taxes the value added to real estate in border counties by installing **border-security infrastructure**.</td>
+                        <td>**Border Security/Militarization:** Incentivizes private investment in security infrastructure along the border.</td>
+                        <td>**Emphasis on Local Funding Impact/Community Needs:** Focuses on reducing local tax revenue and encouraging "border militarization."</td>
+                        <td class="recommendation-cell"></td> <!-- Dynamic Content -->
+                    </tr>
+
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script type="module">
+        // --- Dynamic Persona & Vote Logic ---
+
+        const PERSONA_FACTORS = [
+            { id: 'C', label: 'Constitutionalist/Oversight', defaultActive: false },
+            { id: 'E', label: 'Social Justice/Equality', defaultActive: false },
+            { id: 'F', label: 'Fiscal Conservative/Anti-Tax', defaultActive: false },
+            { id: 'P', label: 'Public Safety/Security', defaultActive: false },
+            { id: 'B', label: 'Business/Economic Growth', defaultActive: false },
+            { id: 'S', label: 'Senior/Veteran Advocate', defaultActive: false },
+            { id: 'L', label: 'Local Autonomy/Anti-State Overreach', defaultActive: false },
+            { id: 'PPL', label: 'Populist/Average Taxpayer', defaultActive: false }, 
+        ];
+        
+        // VOTE_MATRIX: Score for each measure based on a persona factor
+        // 1 = YES, -1 = NO, 0 = NEUTRAL/SWAYED BY OTHER FACTORS
+        // C: Constitutionalist/Oversight, E: Equality/Social Justice, F: Fiscal Conservative/Anti-Tax, P: Public Safety/Security, B: Business/Growth, S: Senior/Veteran Advocate, L: Local Autonomy, PPL: Populist/Average Taxpayer
+        const VOTE_MATRIX = {
+            "1":  { C: -1, E: 0, F: 0, P: 0, B: 1, S: 0, L: -1, PPL: 0,
+                    Rationale: { C: "Against lack of oversight/appointee control.", B: "For workforce investment.", L: "Against state-appointed board controlling local technical colleges." } },
+            "2":  { C: 0, E: -1, F: 1, P: 0, B: 1, S: 0, L: 0, PPL: -1,
+                    Rationale: { E: "Against protection of unearned wealthy income.", F: "For banning future wealth taxes.", B: "For economic stability.", PPL: "Against permanent tax protection for the wealthy." } },
+            "3":  { C: -1, E: -1, F: 0, P: 1, B: 0, S: 0, L: 0, PPL: 1,
+                    Rationale: { C: "Against undermining 'innocent until proven guilty'.", P: "For tough on crime/public safety.", PPL: "For protecting neighborhoods by prioritizing public safety over due process." } },
+            "4":  { C: -1, E: 0, F: 0, P: 0, B: 1, S: 0, L: -1, PPL: 0,
+                    Rationale: { C: "Against lack of oversight/corporate risk.", B: "For long-term infrastructure funding.", L: "Against state control/appointee management of water funds." } },
+            "5":  { C: 0, E: -1, F: -1, P: 0, B: 1, S: 0, L: -1, PPL: -1,
+                    Rationale: { F: "Against loss of local funding/school revenue.", B: "For business/agricultural relief.", L: "Against reduction of local tax base.", PPL: "Against reducing local school/service funding to benefit commercial businesses." } },
+            "6":  { C: 0, E: -1, F: 1, P: 0, B: 1, S: 0, L: 0, PPL: -1,
+                    Rationale: { E: "Against entrenching corporate privilege/anti-progressive tax.", F: "For financial market stability/anti-tax.", PPL: "Against entrenching privilege for financial elite." } },
+            "7":  { C: -1, E: 1, F: 0, P: 0, B: 0, S: 1, L: 0, PPL: 1,
+                    Rationale: { S: "For supporting military families/veterans.", C: "Against symbolic constitutional clutter.", PPL: "For providing tangible, clear support to military families." } },
+            "8":  { C: 0, E: -1, F: 1, P: 0, B: 1, S: 0, L: 0, PPL: -1,
+                    Rationale: { E: "Against protecting inherited wealth/inequality.", F: "For family wealth protection/anti-tax.", PPL: "Against permanent protection for inherited wealth." } },
+            "9":  { C: 0, E: -1, F: -1, P: 0, B: 1, S: 0, L: -1, PPL: -1,
+                    Rationale: { F: "Against shifting tax burden to homeowners/loss of local revenue.", B: "For small business tax relief.", L: "Against reduction of local tax base for small business relief.", PPL: "Against shifting local tax burdens from businesses onto homeowners." } },
+            "10": { C: 0, E: 1, F: 0, P: 0, B: 0, S: 0, L: 1, PPL: 1,
+                    Rationale: { E: "For supporting individuals in catastrophic crisis.", L: "For local flexibility to provide disaster relief.", PPL: "For direct, clear relief to disaster-stricken homeowners." } },
+            "11": { C: 0, E: 1, F: 0, P: 0, B: 0, S: 1, L: -1, PPL: 1,
+                    Rationale: { S: "For targeted tax relief for seniors/disabled.", E: "Explicitly protects school funding via state backfill.", L: "Against reliance on state backfill for local school funding.", PPL: "For direct tax relief for the most financially vulnerable (seniors/disabled)." } },
+            
+            // PROP 12: Texas University Fund (TUF)
+            "12": { C: -1, E: -1, F: -1, P: 0, B: 1, S: 0, L: 0, PPL: 0,
+                    Rationale: { 
+                        C: "Against establishing complex new financial mechanisms outside legislative budget control.", 
+                        E: "Against favoring large, wealthy universities over smaller regional schools.", 
+                        F: "Against the commitment of $3.3B in general revenue surplus for a single, non-essential fund.", 
+                        B: "For strengthening major research universities and boosting long-term economic innovation." 
+                    } 
+                },
+
+            // PROP 13 UPDATED LOGIC (Includes new L and PPL factors)
+            "13": { C: -1, E: 0, F: 1, P: 0, B: 1, S: 0, L: -1, PPL: 1, 
+                    Rationale: { 
+                        C: "Against risk to local funding stability and increased state entanglement.", 
+                        F: "For substantial property tax relief for all homeowners.",
+                        B: "For broad homeowner tax relief and housing market stimulus.",
+                        L: "Against reliance on state backfill for local school funding.",
+                        PPL: "For broad property tax reduction benefiting all homeowners."
+                    } 
+                },
+            
+            "14": { C: 0, E: 1, F: 0, P: 0, B: 1, S: 1, L: 0, PPL: 1,
+                    Rationale: { S: "For medical research/public health benefits for seniors.", B: "For long-term medical innovation.", PPL: "For long-term public health investment (dementia research)." } },
+            
+            // PROP 15 UPDATED LOGIC (Stronger C and new PPL)
+            "15":  { C: -1, E: -1, F: 0, P: 0, B: 0, S: 0, L: -1, PPL: -1,
+                    Rationale: { E: "Against undermining educational standards/vulnerable groups.", C: "Against constitutional clutter and potential overreach.", L: "Against state amendment that restricts local school board autonomy.", PPL: "Against constitutionalizing matters that are already state law/foster division." } },
+            
+            // PROP 16 UPDATED LOGIC (Stronger C and new PPL)
+            "16":  { C: -1, E: -1, F: 0, P: 0, B: 0, S: 0, L: 0, PPL: -1,
+                    Rationale: { E: "Against feeding anti-immigrant sentiment/redundancy.", C: "Against constitutional clutter.", PPL: "Against redundant, symbolic, and potentially divisive constitutional language." } },
+            
+            "17":  { C: 0, E: -1, F: -1, P: 1, B: 0, S: 0, L: -1, PPL: -1,
+                    Rationale: { F: "Against shifting cost to local taxpayers.", P: "For incentivizing border security infrastructure.", L: "Against reduction of local tax base in border counties.", PPL: "Against reducing local tax revenue to subsidize border militarization." } },
+        };
+        
+        // Initial state of active persona factors
+        let activeFactors = PERSONA_FACTORS
+            .filter(f => f.defaultActive)
+            .map(f => f.id);
+
+        // Function to create toggle buttons
+        function renderToggles() {
+            const container = document.getElementById('persona-toggles');
+            container.innerHTML = '';
+
+            PERSONA_FACTORS.forEach(factor => {
+                const isActive = activeFactors.includes(factor.id);
+                const button = document.createElement('button');
+                button.textContent = factor.label;
+                button.setAttribute('data-factor-id', factor.id);
+                button.className = `px-3 py-1.5 rounded-full text-sm font-medium transition duration-150 ease-in-out shadow-sm ${
+                    isActive 
+                        ? 'bg-indigo-600 text-white hover:bg-indigo-700' 
+                        : 'bg-gray-200 text-gray-700 hover:bg-gray-300'
+                }`;
+                
+                button.addEventListener('click', () => {
+                    toggleFactor(factor.id);
+                });
+                container.appendChild(button);
+            });
+        }
+
+        // Function to handle toggle state change
+        function toggleFactor(factorId) {
+            const index = activeFactors.indexOf(factorId);
+            if (index > -1) {
+                activeFactors.splice(index, 1); // Remove
+            } else {
+                activeFactors.push(factorId); // Add
+            }
+            renderToggles();
+            updateRecommendations();
+        }
+
+        // Function to update the final recommendation column
+        function updateRecommendations() {
+            const tableBody = document.querySelector('tbody');
+            
+            // Loop through each proposition row (the one with the prop ID)
+            document.querySelectorAll('[data-prop-id]:not([data-prop-id$="-sub"])').forEach(row => {
+                const propId = row.getAttribute('data-prop-id');
+                const scores = VOTE_MATRIX[propId];
+                
+                let scoreSum = 0;
+                let rationaleText = [];
+                let activeCount = 0;
+
+                // 1. Calculate the score and rationale based on active factors
+                activeFactors.forEach(factorId => {
+                    const factorObj = PERSONA_FACTORS.find(f => f.id === factorId);
+                    const factorLabel = factorObj ? factorObj.label : factorId;
+                    const vote = scores[factorId] || 0;
+                    
+                    if (vote !== 0) {
+                        activeCount++;
+                        scoreSum += vote;
+                        // Rationale check now looks for the key containing the factor ID
+                        const rationaleKey = Object.keys(scores.Rationale).find(key => key.includes(factorId));
+                        if (rationaleKey) {
+                            // Extract the specific rationale text using the found key's value
+                            let rationale = scores.Rationale[rationaleKey];
+                            
+                            if (typeof rationale === 'string') {
+                                rationaleText.push(`**${factorLabel}** (Vote ${vote === 1 ? 'YES' : 'NO'}): ${rationale}`);
+                            } 
+                        }
+                    }
+                });
+
+                // 2. Determine final recommendation
+                let recommendation = "NEUTRAL";
+                let className = 'vote-neutral';
+                let voteText = 'NEUTRAL / UNDECIDED';
+
+                if (activeCount === 0) {
+                    voteText = "Select a priority above to generate a recommendation.";
+                } else if (scoreSum > 0) {
+                    recommendation = "YES";
+                    className = 'vote-yes';
+                    voteText = 'YES.';
+                } else if (scoreSum < 0) {
+                    recommendation = "NO";
+                    className = 'vote-no';
+                    voteText = 'NO.';
+                } else {
+                    voteText = 'SPLIT VOTE. Factors equally oppose and support.';
+                }
+                
+                // 3. Update the recommendation cell
+                const recCell = row.querySelector('.recommendation-cell');
+                if (recCell) {
+                    // Clear existing classes and apply new one
+                    recCell.className = `recommendation-cell font-bold text-center ${className}`;
+
+                    // Build final HTML content for the cell
+                    recCell.innerHTML = `
+                        <div class="text-xl">${voteText}</div>
+                        ${rationaleText.length > 0 ? `<div class="mt-2 text-xs font-normal text-left px-2">
+                            <span class="font-bold block mb-1">Active Rationale (${activeCount} Factors):</span>
+                            ${rationaleText.join('<br>')}
+                        </div>` : ''}
+                    `;
+                }
+            });
+        }
+
+        // Initialize on window load
+        window.onload = function() {
+            renderToggles();
+            updateRecommendations();
+        };
+
+    </script>
+</body>
+</html>
