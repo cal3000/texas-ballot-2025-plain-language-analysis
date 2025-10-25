@@ -127,7 +127,7 @@
 		<!-- Header Section -->
 		<header class="text-center mb-8">
 			<h1 class="text-2xl font-extrabold text-blue-800">Texas Ballot Measures: Dynamic Persona Analysis</h1>
-			<p class="text-md text-gray-600 mt-2">Select the personas that represent your primary concernts to see their vote recommendations.</p>
+			<p class="text-xs text-gray-600 mt-2">Select the personas that represent your primary concernts to see their vote recommendations; links to the Texas Tribune analysis are also available in the expandable details for each proposition.</p>
 		</header>
 
 		<!-- Dynamic Interactive Table -->
@@ -148,6 +148,10 @@
 				</tbody>
 			</table>
 		</div>
+		<br>
+		<a class="text-sm" href="texas-ballot-2025-plain-language.pdf">Click here to see the original analysis* provided via Google Drive from an "Alexandria" user on Tiktok</a>
+		<br>
+		<span class="text-xs">* this was originally provided as a Google Drive download.. and c3k has unfortunately been unable to backtrack through their collective TT watch histories to locate it.</span>
 	</div>
 
 	<script>
@@ -1008,21 +1012,23 @@
 				<div class="p-0 rounded-b-lg border-l-4 border-r-4 border-b-4 border-gray-200">
 					<!-- 1. COLLAPSE BAR / HEADER (Sticky for easy access) -->
 					<div class="detail-collapse-header flex justify-between items-center">
-						<h3 class="text-xl font-bold text-blue-800">
+						<h2 class="text-base font-bold text-blue-800">
 							Prop ${prop.propNumber}: ${prop.title} Analysis
-						</h3>
+						</h2>
 						<button 
 							onclick="toggleDetailRow(event, ${prop.propNumber})"
-							class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition font-semibold flex items-center shadow-md"
+							class="px-2 py-1 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition font-semibold flex items-center shadow-md text-xs"
 						>
 							<svg class="w-5 h-5 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 15l7-7 7 7"></path></svg>
-							Collapse Details
+							Collapse Detailed Analysis
 						</button>
 					</div>
 					
 					<!-- Rest of the content, wrapped in a div for padding -->
 					<div class="p-6 md:p-8">
+						<!--
 						<span class="px-3 py-1 text-sm font-semibold rounded-full ${tagClass} mb-4 inline-block">${prop.tag}</span>
+						-->
 
 						<!-- EXTERNAL CONTEXT/SOURCE -->
 						<div class="mb-6 p-3 bg-indigo-50 border border-indigo-200 rounded-lg text-sm text-gray-700">
@@ -1036,7 +1042,7 @@
 						
 						<!-- 2. Persona Factors Section - NOW CLICKABLE -->
 						<div class="mb-6 border-b pb-4">
-							<h4 class="text-xl font-bold mb-3 text-gray-700">Persona Factors: <span class="text-blue-600">Click to Activate</span></h4>
+							<h4 class="text-base font-bold mb-3 text-gray-700">Persona Factors: <span class="text-sm text-blue-600">Click to Activate</span></h4>
 							<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
 								${sortedFactorsDetail.map(factor => {
 									const factorId = `prop-${prop.propNumber}-factor-${factor.name.replace(/\s/g, '-')}`;
@@ -1061,27 +1067,25 @@
 						
 						<!-- Official Ballot Language -->
 						<div class="mb-6">
-							<h4 class="text-xl font-bold mb-2 text-gray-700">Official Summary / Ballot Text (Concept)</h4>
-							<div class="detail-box bg-blue-50 border border-blue-200 italic text-gray-700">
-								${prop.officialSummary}
-							</div>
+							<h4 class="text-base font-bold mb-2 text-gray-700">Official Summary / Ballot Text (Concept)</h4>
+						<div class="detail-box bg-blue-50 border border-blue-200 italic text-gray-700 text-sm">${prop.officialSummary}</div>
 						</div>
 
 						<!-- What It Means -->
 						<div class="mb-6">
-							<h4 class="text-xl font-bold mb-2 text-gray-700">What It Means (Plain Language)</h4>
-							<p class="text-gray-600 leading-relaxed bg-blue-50 p-3 rounded-lg">${prop.plainLanguage}</p>
+							<h4 class="text-base font-bold mb-2 text-gray-700">What It Means (Plain Language)</h4>
+							<p class="text-gray-600 leading-relaxed bg-blue-50 p-3 rounded-lg text-sm">${prop.plainLanguage}</p>
 						</div>
 
 						<!-- Key Decision Points -->
 						<div class="p-4 md:p-6 bg-blue-100 rounded-xl border-t-2 border-blue-400">
-							<h4 class="text-xl font-extrabold mb-4 text-blue-700">Key Decision Points</h4>
+							<h4 class="text-base font-extrabold mb-4 text-blue-700">Key Decision Points</h4>
 
 							<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
 								<!-- Pro-Vote Column -->
 								<div>
 									<h5 class="text-lg font-semibold text-emerald-600 mb-2 flex items-center">
-										<span class="text-2xl mr-2">✅</span> Reasons to Vote **FOR**
+										<span class="text-base mr-2">✅</span> Reasons to Vote **FOR**
 									</h5>
 									<ul class="space-y-2 text-gray-700 list-disc list-inside ml-4">
 										${prop.pros.map(p => `<li class="text-sm">${p}</li>`).join('')}
@@ -1090,7 +1094,7 @@
 								<!-- Con-Vote Column -->
 								<div>
 									<h5 class="text-lg font-semibold text-red-500 mb-2 flex items-center">
-										<span class="text-2xl mr-2">❌</span> Reasons to Vote **AGAINST**
+										<span class="text-base mr-2">❌</span> Reasons to Vote **AGAINST**
 									</h5>
 									<ul class="space-y-2 text-gray-700 list-disc list-inside ml-4">
 										${prop.cons.map(c => `<li class="text-sm">${c}</li>`).join('')}
@@ -1104,10 +1108,10 @@
 					<div class="bg-gray-100 border-t border-gray-200 p-4 flex justify-center items-center">
 						<button 
 							onclick="toggleDetailRow(event, ${prop.propNumber})"
-							class="px-6 py-2 bg-gray-300 text-gray-700 rounded-lg hover:bg-gray-400 transition font-semibold flex items-center"
+							class="px-2 py-1 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition font-semibold flex items-center shadow-md text-xs"
 						>
-							<svg class="w-5 h-5 mr-1 transform rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 15l7-7 7 7"></path></svg>
-							Collapse Analysis
+							<svg class="w-5 h-5 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 15l7-7 7 7"></path></svg>
+							Collapse Detailed Analysis
 						</button>
 					</div>
 				</div>
